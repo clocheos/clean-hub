@@ -47,9 +47,8 @@ class HelperClient:
         except GLib.Error as e:
             remote = Gio.DBusError.get_remote_error(e)
             message = e.message
-            if remote:
-                Gio.DBusError.strip_remote_error(e)
-                message = e.message
+            if remote and message.startswith('GDBus.Error:%s: ' % remote):
+                message = message[len('GDBus.Error:%s: ' % remote):]
             if remote == ERROR_ACCESS_DENIED:
                 raise NotAuthorized(message) from e
             raise HelperError(message) from e

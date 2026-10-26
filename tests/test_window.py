@@ -132,4 +132,5 @@ def test_everything_clean_shows_status_page(plugins):
     window.scan()
     wait_idle(window)
     assert window.stack.get_visible_child_name() == 'empty'
+    assert not window.action_bar.get_revealed()
     window.destroy()
