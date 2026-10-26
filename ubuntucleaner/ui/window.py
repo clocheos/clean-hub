@@ -107,7 +107,7 @@ class MainWindow(Adw.ApplicationWindow):
         return self.stack
 
     def _build_bottom_bar(self):
-        bar = Gtk.ActionBar()
+        bar = self.action_bar = Gtk.ActionBar()
         self.selection_label = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.END)
         self.selection_label.add_css_class('numeric')
         bar.pack_start(self.selection_label)
@@ -153,6 +153,7 @@ class MainWindow(Adw.ApplicationWindow):
         count = sum(len(row.items) for row in self.rows)
         self.window_title.set_subtitle(_('%s can be freed') % format_size(total) if total else '')
         self.stack.set_visible_child_name('list' if count else 'empty')
+        self.action_bar.set_revealed(bool(count))
 
     # Scanning
 
@@ -162,6 +163,7 @@ class MainWindow(Adw.ApplicationWindow):
             return
         self._scanned = True
         self.stack.set_visible_child_name('list')
+        self.action_bar.set_revealed(True)
         self.window_title.set_subtitle(_('Scanning…'))
         for row in rows:
             row.set_scanning()
