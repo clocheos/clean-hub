@@ -60,7 +60,22 @@ A single GTK 4 + libadwaita window (`ubuntucleaner/app.py`, `ubuntucleaner/ui/`)
 - Dark mode works automatically. Shortcuts: Ctrl+R / F5 scan again, Ctrl+W close, Ctrl+Q quit.
 - The app ID is `com.ubuntu_cleaner.UbuntuCleaner` (desktop file and icons are named after it).
 
+## Done in step 3: the .deb
+
+`debian/` builds a single `ubuntu-cleaner_2.0.0_all.deb` with
+`dpkg-buildpackage -us -uc -b`, running the full test suite during the build.
+The package removes the old 1.x D-Bus config file (`/etc/dbus-1/system.d/ubuntu-cleaner-daemon.conf`)
+when it upgrades over it.
+
+Tested on Ubuntu 24.04 by installing the .deb and running a real system bus and polkit:
+
+- D-Bus starts the helper as root on demand, and it cleans the APT cache.
+- A normal user without admin rights is refused.
+- An admin user sees the password prompt ("Authentication is required to remove system files and packages."). After the correct password, the clean goes through.
+- The installed app starts from `ubuntu-cleaner`. Purging the package removes all its files.
+
+Not tested here: the upgrade from the old 1.x package (its download is blocked from the build machine), old kernel removal on real hardware, and the GNOME Shell password dialog itself (the test used polkit's text agent).
+
 ## Still to do
 
-- Step 3: Debian packaging, tested by installing the .deb on Ubuntu 24.04.
 - Step 4: README, AppStream metadata, credits.
