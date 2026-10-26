@@ -6,16 +6,19 @@ Ubuntu Cleaner makes it easy to free up disk space and remove private data
 from your Ubuntu system. It shows you what it found and how much space it
 takes, and only removes what you tick.
 
-- Browser and app caches: Firefox, Chrome, Chromium, Edge, Opera, Thunderbird
-  and Google Earth, including the Snap versions
-- Thumbnail cache
+- Browser and app caches: Firefox, Chrome, Chromium, Edge, Opera, Brave,
+  Vivaldi, Thunderbird and Google Earth, including the Snap versions
+- Thumbnail cache and the Trash
 - APT package cache
 - Unneeded packages
 - Old kernels (the running kernel and one older fallback are always kept)
 - Config files left behind by removed packages
 - Old snap revisions
 - Unused Flatpak runtimes
-- Archived system logs
+- Archived system logs and old crash reports
+- Developer caches: pip, npm, Yarn, and untagged Docker images and build cache
+
+A bar at the top shows how full your disk is and how much of it can be freed.
 
 Version 2 is a port to GTK 4 and libadwaita for current GNOME and Ubuntu
 24.04 or newer. See [docs/PORTING.md](docs/PORTING.md) for what changed.
@@ -67,3 +70,6 @@ Build the .deb (needs `debhelper dh-python` plus the packages above, and
 ```
 $ dpkg-buildpackage -us -uc -b
 ```
+GitHub Actions runs the tests and builds the .deb for every push and pull
+request. Pushing a `v*` tag publishes a release with the .deb attached. See
+[docs/PPA.md](docs/PPA.md) for publishing to a Launchpad PPA.

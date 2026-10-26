@@ -37,6 +37,10 @@ INTROSPECTION_XML = '''
       <arg type="a(ss)" name="revisions" direction="in"/>
       <arg type="a(sbs)" name="results" direction="out"/>
     </method>
+    <method name="DeleteCrashReports">
+      <arg type="as" name="file_names" direction="in"/>
+      <arg type="a(sbs)" name="results" direction="out"/>
+    </method>
     <method name="DeleteJournalFiles">
       <arg type="as" name="paths" direction="in"/>
       <arg type="a(sbs)" name="results" direction="out"/>

@@ -15,20 +15,24 @@ log = logging.getLogger(__name__)
 APT_ARCHIVES = '/var/cache/apt/archives'
 JOURNAL_DIR = '/var/log/journal'
 SNAPS_DIR = '/var/lib/snapd/snaps'
+CRASH_DIR = '/var/crash'
 
 ARCHIVED_JOURNAL_RE = re.compile(r'^[^/]+@[^/]+\.journal~?$|^[^/]+\.journal~$')
+CRASH_REPORT_RE = re.compile(r'^[^/.][^/]*\.(crash|upload|uploaded)$')
 
 
-def run(cmd, env=None):
+def run(cmd, env=None, timeout=None):
     """Run a command, return (returncode, stdout and stderr together)."""
     full_env = dict(os.environ, LC_ALL='C.UTF-8', LANG='C.UTF-8')
     if env:
         full_env.update(env)
     try:
         proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                              stdin=subprocess.DEVNULL, text=True, env=full_env)
+                              stdin=subprocess.DEVNULL, text=True, env=full_env, timeout=timeout)
     except OSError as e:
         return 127, str(e)
+    except subprocess.TimeoutExpired:
+        return 124, '%s timed out' % cmd[0]
     return proc.returncode, proc.stdout
 
 
@@ -121,3 +125,20 @@ def running_process_names(proc='/proc'):
         except OSError:
             pass
     return names
+
+
+def list_crash_reports(crash_dir=CRASH_DIR):
+    """(path, size) of crash reports apport left in /var/crash."""
+    reports = []
+    try:
+        names = sorted(os.listdir(crash_dir))
+    except OSError:
+        return reports
+    for name in names:
+        path = os.path.join(crash_dir, name)
+        if CRASH_REPORT_RE.match(name) and os.path.isfile(path) and not os.path.islink(path):
+            try:
+                reports.append((path, os.lstat(path).st_size))
+            except OSError:
+                pass
+    return reports

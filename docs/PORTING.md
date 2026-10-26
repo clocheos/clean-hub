@@ -76,6 +76,13 @@ Tested on Ubuntu 24.04 by installing the .deb and running a real system bus and 
 
 Not tested here: the upgrade from the old 1.x package (its download is blocked from the build machine), old kernel removal on real hardware, and the GNOME Shell password dialog itself (the test used polkit's text agent).
 
+## After 2.0: enhancements
+
+- **Disk space overview** at the top of the window, with one bar per disk (a separate `/home` gets its own). Each bar shows used space, what can be freed, and free space.
+- **New cleaners:** Brave and Vivaldi caches, the Trash (each file and its `.trashinfo`), crash reports in `/var/crash` (through the helper), and a new Developer Tools group with the pip, npm and Yarn caches plus Docker's untagged images and build cache (only offered when you can use Docker without sudo).
+- **CI:** `.github/workflows/ci.yml` runs the tests, builds the .deb, installs it and keeps it as a build artifact. Pushing a `v*` tag publishes a GitHub release with the .deb.
+- **PPA:** see [PPA.md](PPA.md).
+
 ## Step 4: publishing (partly done)
 
 Done: the README is rewritten with credits to Gerard Puig and Ubuntu Tweak,

@@ -39,11 +39,13 @@ Description: free up disk space and remove private data
  Ubuntu Cleaner is a GNOME app that finds and removes things your system
  no longer needs:
   * browser and app caches (Firefox, Chrome, Chromium, Edge, Opera,
-    Thunderbird, Google Earth) and the thumbnail cache
+    Brave, Vivaldi, Thunderbird, Google Earth), the thumbnail cache
+    and the Trash
   * the APT package cache, unneeded packages and old kernels
   * config files left by removed packages
   * old snap revisions and unused Flatpak runtimes
-  * archived system logs
+  * archived system logs and old crash reports
+  * pip, npm, Yarn and Docker caches
  .
  System-wide cleaning goes through a small helper that asks for your
  password with polkit.

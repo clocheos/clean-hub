@@ -2,9 +2,9 @@
 
 import logging
 
-from ubuntucleaner.core.plugin import APPLICATION, PERSONAL, SYSTEM
+from ubuntucleaner.core.plugin import APPLICATION, DEVELOPER, PERSONAL, SYSTEM
 from ubuntucleaner.i18n import _
-from ubuntucleaner.plugins import apps, system
+from ubuntucleaner.plugins import apps, developer, system
 
 log = logging.getLogger(__name__)
 
@@ -12,6 +12,7 @@ CATEGORIES = (
     (SYSTEM, _('System')),
     (PERSONAL, _('Personal')),
     (APPLICATION, _('Apps')),
+    (DEVELOPER, _('Developer Tools')),
 )
 
 PLUGIN_CLASSES = (
@@ -22,15 +23,23 @@ PLUGIN_CLASSES = (
     system.SnapRevisionsPlugin,
     system.FlatpakUnusedPlugin,
     system.JournalLogsPlugin,
+    system.CrashReportsPlugin,
     apps.ThumbnailCachePlugin,
+    apps.TrashPlugin,
     apps.FirefoxCachePlugin,
     apps.ChromeCachePlugin,
     apps.ChromiumCachePlugin,
     apps.EdgeCachePlugin,
     apps.EdgeDevCachePlugin,
     apps.OperaCachePlugin,
+    apps.BraveCachePlugin,
+    apps.VivaldiCachePlugin,
     apps.ThunderbirdCachePlugin,
     apps.GoogleEarthCachePlugin,
+    developer.PipCachePlugin,
+    developer.NpmCachePlugin,
+    developer.YarnCachePlugin,
+    developer.DockerPlugin,
 )
 
 

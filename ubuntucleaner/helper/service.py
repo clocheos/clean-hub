@@ -44,6 +44,7 @@ class HelperService:
             'RemovePackages': (self.operations.remove_packages, '(bs)', True),
             'PurgeConfigs': (self.operations.purge_configs, '(bs)', True),
             'RemoveSnapRevisions': (lambda revs: (self.operations.remove_snap_revisions(revs),), '(a(sbs))', True),
+            'DeleteCrashReports': (lambda names: (self.operations.delete_crash_reports(names),), '(a(sbs))', True),
             'DeleteJournalFiles': (lambda paths: (self.operations.delete_journal_files(paths),), '(a(sbs))', True),
         }
 
