@@ -8,11 +8,13 @@ import threading
 from gi.repository import Adw, Gio, GLib, Gtk, Pango
 
 from ubuntucleaner.core import system
+from ubuntucleaner.core.space import disk_overview
 from ubuntucleaner.core.files import format_size
 from ubuntucleaner.helper.client import HelperClient, HelperError, NotAuthorized
 from ubuntucleaner.i18n import _, ngettext
 from ubuntucleaner.plugins import CATEGORIES, get_plugins
 from ubuntucleaner.ui.rows import PluginRow
+from ubuntucleaner.ui.space import SpaceOverview
 
 log = logging.getLogger(__name__)
 
@@ -87,6 +89,12 @@ class MainWindow(Adw.ApplicationWindow):
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
 
         page = Adw.PreferencesPage()
+        self.space = SpaceOverview()
+        space_group = Adw.PreferencesGroup()
+        space_group.add(self.space)
+        page.add(space_group)
+        self.refresh_space()
+
         for category, label in CATEGORIES:
             plugins = [p for p in self.plugins if p.category == category]
             if not plugins:
@@ -146,6 +154,13 @@ class MainWindow(Adw.ApplicationWindow):
             row.set_locked(busy)
         self._update_selection()
 
+    def refresh_space(self):
+        items = [item for row in self.rows for item in row.items]
+        try:
+            self.space.set_disks(disk_overview(items))
+        except OSError as e:
+            log.warning('Could not read disk usage: %s', e)
+
     def _update_title(self):
         if self.busy:
             return
@@ -185,6 +200,7 @@ class MainWindow(Adw.ApplicationWindow):
     def _scan_finished(self):
         self._set_busy(False)
         self._update_title()
+        self.refresh_space()
 
     # Cleaning
 

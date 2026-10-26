@@ -44,7 +44,7 @@ with them.
 ### Development ###
 Dependencies on Ubuntu 24.04:
 ```
-$ sudo apt install meson python3-gi python3-apt gir1.2-gtk-4.0 gir1.2-adw-1 \
+$ sudo apt install meson python3-gi python3-gi-cairo python3-apt gir1.2-gtk-4.0 gir1.2-adw-1 \
       gir1.2-flatpak-1.0 python3-pytest python3-dbusmock
 ```
 Run the app straight from the source tree (cleaning system files needs the
