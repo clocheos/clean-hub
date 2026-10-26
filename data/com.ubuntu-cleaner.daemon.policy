@@ -4,7 +4,7 @@
  "http://www.freedesktop.org/standards/PolicyKit/1.0/policyconfig.dtd">
 <policyconfig>
   <vendor>Ubuntu Cleaner</vendor>
-  <icon_name>ubuntu-cleaner</icon_name>
+  <icon_name>com.ubuntu_cleaner.UbuntuCleaner</icon_name>
 
   <action id="com.ubuntu-cleaner.daemon.clean">
     <description>Clean system files and packages</description>

@@ -11,3 +11,16 @@ install_data('com.ubuntu_cleaner.daemon.conf',
 
 install_data('com.ubuntu-cleaner.daemon.policy',
   install_dir: datadir / 'polkit-1' / 'actions')
+
+desktop_file = files('com.ubuntu_cleaner.UbuntuCleaner.desktop')
+install_data(desktop_file, install_dir: datadir / 'applications')
+
+desktop_validate = find_program('desktop-file-validate', required: false)
+if desktop_validate.found()
+  test('validate-desktop', desktop_validate, args: [desktop_file])
+endif
+
+foreach size : ['32x32', '48x48', '64x64', '128x128']
+  install_data('icons' / size / 'apps' / 'com.ubuntu_cleaner.UbuntuCleaner.png',
+    install_dir: datadir / 'icons' / 'hicolor' / size / 'apps')
+endforeach

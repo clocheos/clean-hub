@@ -34,6 +34,8 @@ def system_bus():
     helper = subprocess.Popen([sys.executable, '-m', 'ubuntucleaner.helper.service', '--idle-timeout', '0'],
                               cwd=ROOT, env=dict(os.environ, PYTHONPATH=ROOT))
     bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+    # The test bus goes away at the end; don't let GIO SIGTERM us for it.
+    bus.set_exit_on_close(False)
     for _ in range(100):
         owner = bus.call_sync('org.freedesktop.DBus', '/org/freedesktop/DBus', 'org.freedesktop.DBus',
                               'NameHasOwner', GLib.Variant('(s)', (BUS_NAME,)),

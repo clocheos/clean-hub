@@ -29,15 +29,20 @@ $ sudo apt install ./ubuntu-cleaner_1.0.4-1_all.deb
 $ rm ubuntu-cleaner_1.0.4-1_all.deb
 ```
 ### Development ###
-This fork is being ported to GTK 4, libadwaita and a Meson build. The new
-cleaning core and root helper are in place; the new window is next.
+This fork is being ported to GTK 4, libadwaita and a Meson build. The cleaning
+core, root helper and new window are in place; Debian packaging is next.
 
 Dependencies on Ubuntu 24.04:
 ```
 $ sudo apt install meson python3-gi python3-apt gir1.2-gtk-4.0 gir1.2-adw-1 \
       gir1.2-flatpak-1.0 python3-pytest python3-dbusmock
 ```
-See what would be cleaned, straight from the source tree (scan only):
+Run the app straight from the source tree (cleaning system files needs the
+installed helper, so only your own caches can be cleaned this way):
+```
+$ ./ubuntu-cleaner
+```
+Or just see what would be cleaned:
 ```
 $ python3 -m ubuntucleaner.cli list
 $ python3 -m ubuntucleaner.cli scan -v

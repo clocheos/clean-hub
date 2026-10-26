@@ -105,3 +105,19 @@ def list_archived_journal_files(journal_dir=JOURNAL_DIR, older_than_days=7, now=
             if os.path.isfile(path) and not os.path.islink(path) and st.st_mtime < cutoff:
                 files.append((path, st.st_size))
     return files
+
+
+def running_process_names(proc='/proc'):
+    """Short names (/proc/PID/comm) of everything the system is running."""
+    names = set()
+    try:
+        pids = [entry for entry in os.listdir(proc) if entry.isdigit()]
+    except OSError:
+        return names
+    for pid in pids:
+        try:
+            with open(os.path.join(proc, pid, 'comm')) as f:
+                names.add(f.read().strip())
+        except OSError:
+            pass
+    return names
