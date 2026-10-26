@@ -1,0 +1,17 @@
+python.install_sources(
+  '__init__.py', 'cli.py', 'i18n.py',
+  subdir: 'ubuntucleaner',
+)
+python.install_sources(
+  'core/__init__.py', 'core/cruft.py', 'core/files.py', 'core/kernels.py',
+  'core/plugin.py', 'core/system.py',
+  subdir: 'ubuntucleaner/core',
+)
+python.install_sources(
+  'helper/__init__.py', 'helper/client.py', 'helper/operations.py', 'helper/service.py',
+  subdir: 'ubuntucleaner/helper',
+)
+python.install_sources(
+  'plugins/__init__.py', 'plugins/apps.py', 'plugins/system.py',
+  subdir: 'ubuntucleaner/plugins',
+)
