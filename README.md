@@ -30,7 +30,8 @@ based on Ubuntu Tweak by Tualatrix Chou. This fork keeps the original's
 GPL-3 license; see [LICENSE](LICENSE).
 
 ### Installation ###
-Download `ubuntu-cleaner_2.0.0_all.deb` and install it with apt, which also
+Download `ubuntu-cleaner_2.0.0_all.deb` from the
+[Releases page](https://github.com/phlthydelphya/ubuntu-cleaner/releases) and install it with apt, which also
 pulls in the dependencies:
 ```
 $ sudo apt install ./ubuntu-cleaner_2.0.0_all.deb

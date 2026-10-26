@@ -20,7 +20,7 @@ Build-Depends: debhelper-compat (= 13),
                xvfb <!nocheck>,
                xauth <!nocheck>,
 Standards-Version: 4.6.2
-Homepage: https://github.com/gerardpuig/ubuntu-cleaner
+Homepage: https://github.com/phlthydelphya/ubuntu-cleaner
 Rules-Requires-Root: no
 
 Package: ubuntu-cleaner

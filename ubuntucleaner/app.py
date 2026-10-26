@@ -14,7 +14,7 @@ from ubuntucleaner import __version__  # noqa: E402
 from ubuntucleaner.i18n import _  # noqa: E402
 
 APP_ID = 'com.ubuntu_cleaner.UbuntuCleaner'
-WEBSITE = 'https://github.com/gerardpuig/ubuntu-cleaner'
+WEBSITE = 'https://github.com/phlthydelphya/ubuntu-cleaner'
 
 log = logging.getLogger('ubuntu-cleaner')
 
