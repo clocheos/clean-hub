@@ -1,37 +1,47 @@
 # Ubuntu Cleaner #
 
-![license](https://img.shields.io/github/license/gerardpuig/ubuntu-cleaner.svg)
-
 ![screenshot](data/screenshot.png)
 
-### Introduction ###
-Ubuntu Cleaner is a tool that makes it easy to clean your Ubuntu system. Ubuntu Cleaner can free up disk space and remove private information from your computer.
+Ubuntu Cleaner makes it easy to free up disk space and remove private data
+from your Ubuntu system. It shows you what it found and how much space it
+takes, and only removes what you tick.
 
-- Clear browser cache
-- Clear APT cache
-- Clear thumbnail cache
-- Remove unneeded packages
-- Remove old kernels
-- Remove old installers
+- Browser and app caches: Firefox, Chrome, Chromium, Edge, Opera, Thunderbird
+  and Google Earth, including the Snap versions
+- Thumbnail cache
+- APT package cache
+- Unneeded packages
+- Old kernels (the running kernel and one older fallback are always kept)
+- Config files left behind by removed packages
+- Old snap revisions
+- Unused Flatpak runtimes
+- Archived system logs
+
+Version 2 is a port to GTK 4 and libadwaita for current GNOME and Ubuntu
+24.04 or newer. See [docs/PORTING.md](docs/PORTING.md) for what changed.
+
+### Credits ###
+Ubuntu Cleaner was created by **Gerard Puig**
+([gerardpuig/ubuntu-cleaner](https://github.com/gerardpuig/ubuntu-cleaner)),
+based on Ubuntu Tweak by Tualatrix Chou. This fork keeps the original's
+GPL-3 license; see [LICENSE](LICENSE).
 
 ### Installation ###
-Installation via PPA:
+Download `ubuntu-cleaner_2.0.0_all.deb` and install it with apt, which also
+pulls in the dependencies:
 ```
-$ sudo apt install software-properties-common
-$ sudo add-apt-repository ppa:gerardpuig/ppa
-$ sudo apt update
-$ sudo apt install ubuntu-cleaner
+$ sudo apt install ./ubuntu-cleaner_2.0.0_all.deb
 ```
-Installation via .DEB (for unsupported Ubuntu versions only):
-```
-$ wget https://launchpad.net/~gerardpuig/+archive/ubuntu/ppa/+files/ubuntu-cleaner_1.0.4-1_all.deb
-$ sudo apt install ./ubuntu-cleaner_1.0.4-1_all.deb
-$ rm ubuntu-cleaner_1.0.4-1_all.deb
-```
-### Development ###
-This fork is being ported to GTK 4, libadwaita and a Meson build. The cleaning
-core, root helper, new window and Debian packaging are in place.
 
+### How it works ###
+Your own caches are deleted directly by the app. Everything system-wide goes
+through a small helper (`/usr/libexec/ubuntu-cleaner-helper`) that D-Bus starts
+as root when needed. It asks for your password with polkit, then checks each
+request again before acting. For example, it will only remove packages that
+are unneeded or old kernels, and it refuses if apt would take anything else
+with them.
+
+### Development ###
 Dependencies on Ubuntu 24.04:
 ```
 $ sudo apt install meson python3-gi python3-apt gir1.2-gtk-4.0 gir1.2-adw-1 \
@@ -47,19 +57,13 @@ Or just see what would be cleaned:
 $ python3 -m ubuntucleaner.cli list
 $ python3 -m ubuntucleaner.cli scan -v
 ```
-Build and run the tests:
+Build and run the tests (the window tests run when `xvfb-run` is installed):
 ```
 $ meson setup build --prefix=/usr
 $ meson test -C build
 ```
 Build the .deb (needs `debhelper dh-python` plus the packages above, and
-`xvfb xauth desktop-file-utils` for the tests):
+`xvfb xauth desktop-file-utils appstream` for the tests):
 ```
 $ dpkg-buildpackage -us -uc -b
-$ sudo apt install ../ubuntu-cleaner_2.0.0_all.deb
 ```
-See [docs/PORTING.md](docs/PORTING.md) for what changed from 1.x.
-
-### Related websites ###
-* Blog <a href="http://ubuntu-cleaner.blogspot.com">http://ubuntu-cleaner.blogspot.com</a>.
-* Launchpad <a href="https://launchpad.net/~gerardpuig/+archive/ubuntu/ppa">https://launchpad.net/~gerardpuig/+archive/ubuntu/ppa</a>.
