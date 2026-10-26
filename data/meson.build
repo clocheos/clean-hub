@@ -24,3 +24,13 @@ foreach size : ['32x32', '48x48', '64x64', '128x128']
   install_data('icons' / size / 'apps' / 'com.ubuntu_cleaner.UbuntuCleaner.png',
     install_dir: datadir / 'icons' / 'hicolor' / size / 'apps')
 endforeach
+
+metainfo_file = files('com.ubuntu_cleaner.UbuntuCleaner.metainfo.xml')
+install_data(metainfo_file, install_dir: datadir / 'metainfo')
+
+appstreamcli = find_program('appstreamcli', required: false)
+if appstreamcli.found()
+  test('validate-metainfo', appstreamcli, args: ['validate', '--no-net', metainfo_file])
+endif
+
+install_man('ubuntu-cleaner.1', 'ubuntu-cleaner-cli.1')

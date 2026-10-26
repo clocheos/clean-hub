@@ -76,6 +76,11 @@ Tested on Ubuntu 24.04 by installing the .deb and running a real system bus and 
 
 Not tested here: the upgrade from the old 1.x package (its download is blocked from the build machine), old kernel removal on real hardware, and the GNOME Shell password dialog itself (the test used polkit's text agent).
 
-## Still to do
+## Step 4: publishing (partly done)
 
-- Step 4: README, AppStream metadata, credits.
+Done: the README is rewritten with credits to Gerard Puig and Ubuntu Tweak,
+plus AppStream metadata (validated) and man pages.
+
+Waiting on a home for the fork: the GitHub repo, then the homepage links
+(About dialog, AppStream, `debian/control`), screenshots in the AppStream
+file, a release with the .deb attached, and CI.

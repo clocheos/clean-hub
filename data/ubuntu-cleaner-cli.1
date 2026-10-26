@@ -1,0 +1,21 @@
+.TH UBUNTU-CLEANER-CLI 1 "October 2026" "ubuntu-cleaner 2.0.0" "User Commands"
+.SH NAME
+ubuntu-cleaner-cli \- show what Ubuntu Cleaner would clean
+.SH SYNOPSIS
+.B ubuntu-cleaner-cli list
+[\fB\-\-all\fR]
+.br
+.B ubuntu-cleaner-cli scan
+[\fB\-v\fR] [\fIPLUGIN_ID\fR...]
+.SH DESCRIPTION
+A command line view of Ubuntu Cleaner's scanners. It only scans and never
+deletes anything; cleaning is done from the app.
+.SH COMMANDS
+.TP
+.B list
+Show the cleaners that apply to this system. With \fB\-\-all\fR, show every cleaner.
+.TP
+.B scan
+Show how much each cleaner would free. With \fB\-v\fR, list every item.
+.SH SEE ALSO
+.BR ubuntu-cleaner (1)
