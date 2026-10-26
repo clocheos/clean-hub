@@ -15,3 +15,12 @@ configure_file(
   install_dir: get_option('bindir'),
   install_mode: 'rwxr-xr-x',
 )
+
+configure_file(
+  input: 'ubuntu-cleaner.in',
+  output: 'ubuntu-cleaner',
+  configuration: conf,
+  install: true,
+  install_dir: get_option('bindir'),
+  install_mode: 'rwxr-xr-x',
+)

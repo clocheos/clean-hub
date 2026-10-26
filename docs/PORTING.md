@@ -48,8 +48,19 @@ through the helper, so packages and their config files go in one go.
 | **New:** Old System Logs | Archived journal files older than a week. |
 | Removed | Empathy, Ubuntu Software Center (both gone from Ubuntu), the old Opera path. |
 
+## Done in step 2: the window
+
+A single GTK 4 + libadwaita window (`ubuntucleaner/app.py`, `ubuntucleaner/ui/`):
+
+- Scans everything on start, one cleaner at a time on a worker thread, with a spinner per row.
+- Cleaners are grouped into System, Personal and Apps. Each one folds open to show what it found, with sizes. The tick box on a cleaner selects all of its items.
+- A padlock marks cleaners that need your password.
+- The **Clean…** button asks for confirmation, says when a password will be needed, and warns if a browser whose cache you picked is still open.
+- When cleaning finishes, a notification says how much space was freed, and those cleaners are scanned again. If you cancel the password prompt, the system cleaners are skipped and your own caches are still cleaned.
+- Dark mode works automatically. Shortcuts: Ctrl+R / F5 scan again, Ctrl+W close, Ctrl+Q quit.
+- The app ID is `com.ubuntu_cleaner.UbuntuCleaner` (desktop file and icons are named after it).
+
 ## Still to do
 
-- Step 2: GTK 4 + libadwaita window.
 - Step 3: Debian packaging, tested by installing the .deb on Ubuntu 24.04.
 - Step 4: README, AppStream metadata, credits.

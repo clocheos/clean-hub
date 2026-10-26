@@ -8,6 +8,8 @@ class ChromeCachePlugin(CachePlugin):
     id = 'chrome-cache'
     title = _('Chrome Cache')
     icon_name = 'web-browser-symbolic'
+    app_name = 'Chrome'
+    process_names = ('chrome',)
     roots = ('~/.cache/google-chrome',)
 
 
@@ -15,6 +17,8 @@ class ChromiumCachePlugin(CachePlugin):
     id = 'chromium-cache'
     title = _('Chromium Cache')
     icon_name = 'web-browser-symbolic'
+    app_name = 'Chromium'
+    process_names = ('chromium', 'chromium-browse')
     roots = ('~/.cache/chromium',
              '~/snap/chromium/common/.cache/chromium')
 
@@ -23,6 +27,8 @@ class EdgeCachePlugin(CachePlugin):
     id = 'edge-cache'
     title = _('Edge Cache')
     icon_name = 'web-browser-symbolic'
+    app_name = 'Edge'
+    process_names = ('msedge',)
     roots = ('~/.cache/microsoft-edge',)
 
 
@@ -30,6 +36,8 @@ class EdgeDevCachePlugin(CachePlugin):
     id = 'edge-dev-cache'
     title = _('Edge Dev Cache')
     icon_name = 'web-browser-symbolic'
+    app_name = 'Edge Dev'
+    process_names = ('msedge',)
     roots = ('~/.cache/microsoft-edge-dev',)
 
 
@@ -37,6 +45,8 @@ class OperaCachePlugin(CachePlugin):
     id = 'opera-cache'
     title = _('Opera Cache')
     icon_name = 'web-browser-symbolic'
+    app_name = 'Opera'
+    process_names = ('opera',)
     roots = ('~/.cache/opera',)
 
 
@@ -46,6 +56,8 @@ class FirefoxCachePlugin(CachePlugin):
     id = 'firefox-cache'
     title = _('Firefox Cache')
     icon_name = 'web-browser-symbolic'
+    app_name = 'Firefox'
+    process_names = ('firefox', 'firefox-bin')
     roots = ('~/.cache/mozilla/firefox',
              '~/snap/firefox/common/.cache/mozilla/firefox')
 
@@ -54,6 +66,8 @@ class ThunderbirdCachePlugin(CachePlugin):
     id = 'thunderbird-cache'
     title = _('Thunderbird Cache')
     icon_name = 'mail-unread-symbolic'
+    app_name = 'Thunderbird'
+    process_names = ('thunderbird', 'thunderbird-bin')
     roots = ('~/.cache/thunderbird',
              '~/snap/thunderbird/common/.cache/thunderbird')
 
@@ -63,6 +77,8 @@ class GoogleEarthCachePlugin(CachePlugin):
     id = 'google-earth-cache'
     title = _('Google Earth Cache')
     icon_name = 'globe-symbolic'
+    app_name = 'Google Earth'
+    process_names = ('googleearth-bin',)
     roots = ('~/.googleearth',)
     targets = ('Cache', 'unified_cache_leveldb_leveldb2')
 

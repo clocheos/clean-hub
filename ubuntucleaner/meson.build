@@ -1,5 +1,5 @@
 python.install_sources(
-  '__init__.py', 'cli.py', 'i18n.py',
+  '__init__.py', 'app.py', 'cli.py', 'i18n.py',
   subdir: 'ubuntucleaner',
 )
 python.install_sources(
@@ -14,4 +14,8 @@ python.install_sources(
 python.install_sources(
   'plugins/__init__.py', 'plugins/apps.py', 'plugins/system.py',
   subdir: 'ubuntucleaner/plugins',
+)
+python.install_sources(
+  'ui/__init__.py', 'ui/rows.py', 'ui/window.py',
+  subdir: 'ubuntucleaner/ui',
 )

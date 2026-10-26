@@ -27,6 +27,10 @@ class Plugin:
     icon_name = 'edit-clear-symbolic'
     # Cleaning goes through the root helper and asks for the admin password.
     needs_root = False
+    # An app that should be closed before cleaning: its name for the user,
+    # and its names in /proc/PID/comm.
+    app_name = ''
+    process_names = ()
 
     def is_available(self):
         """False hides the plugin, e.g. when the app it cleans isn't installed."""

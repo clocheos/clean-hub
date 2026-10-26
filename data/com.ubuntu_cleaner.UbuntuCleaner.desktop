@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Ubuntu Cleaner
+Comment=Free up disk space and remove private data
+Exec=ubuntu-cleaner
+Icon=com.ubuntu_cleaner.UbuntuCleaner
+Terminal=false
+Type=Application
+Categories=GTK;GNOME;System;
+Keywords=clean;cleaner;cache;disk;space;kernel;junk;apt;
+StartupNotify=true
