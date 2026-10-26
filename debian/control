@@ -1,0 +1,46 @@
+Source: ubuntu-cleaner
+Section: utils
+Priority: optional
+Maintainer: Joshua <joshualfrazier@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-python,
+               meson (>= 1.0),
+               python3,
+               desktop-file-utils <!nocheck>,
+               python3-pytest <!nocheck>,
+               python3-gi <!nocheck>,
+               python3-apt <!nocheck>,
+               python3-dbusmock <!nocheck>,
+               python3-dbus <!nocheck>,
+               dbus <!nocheck>,
+               gir1.2-gtk-4.0 <!nocheck>,
+               gir1.2-adw-1 <!nocheck>,
+               xvfb <!nocheck>,
+               xauth <!nocheck>,
+Standards-Version: 4.6.2
+Homepage: https://github.com/gerardpuig/ubuntu-cleaner
+Rules-Requires-Root: no
+
+Package: ubuntu-cleaner
+Architecture: all
+Depends: ${misc:Depends},
+         ${python3:Depends},
+         python3-gi,
+         python3-apt,
+         gir1.2-gtk-4.0,
+         gir1.2-adw-1 (>= 1.5),
+         polkitd | policykit-1,
+         dbus,
+Recommends: gir1.2-flatpak-1.0,
+Description: free up disk space and remove private data
+ Ubuntu Cleaner is a GNOME app that finds and removes things your system
+ no longer needs:
+  * browser and app caches (Firefox, Chrome, Chromium, Edge, Opera,
+    Thunderbird, Google Earth) and the thumbnail cache
+  * the APT package cache, unneeded packages and old kernels
+  * config files left by removed packages
+  * old snap revisions and unused Flatpak runtimes
+  * archived system logs
+ .
+ System-wide cleaning goes through a small helper that asks for your
+ password with polkit.

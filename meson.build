@@ -1,7 +1,7 @@
 project('ubuntu-cleaner',
   version: '2.0.0',
   meson_version: '>= 1.0',
-  license: 'GPL-3.0-or-later',
+  license: 'GPL-3.0-only',
 )
 
 python = import('python').find_installation('python3')

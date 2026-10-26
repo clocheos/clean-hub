@@ -65,7 +65,7 @@ class Application(Adw.Application):
             developers=['Gerard Puig https://github.com/gerardpuig',
                         _('Ubuntu Cleaner contributors')],
             copyright='© Gerard Puig and contributors',
-            license_type=Gtk.License.GPL_3_0,
+            license_type=Gtk.License.GPL_3_0_ONLY,
         )
         about.add_credit_section(_('Based on'), ['Ubuntu Tweak by Tualatrix Chou'])
         about.present(self.get_active_window())

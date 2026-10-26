@@ -1,0 +1,12 @@
+ubuntu-cleaner (2.0.0) noble; urgency=medium
+
+  * Port to GTK 4 and libadwaita, with a new window.
+  * Replace dbus-python and aptdaemon with a GDBus root helper that checks
+    every request with polkit and again before acting on it.
+  * Build with Meson.
+  * Old kernels: recognise current package names and keep one fallback.
+  * Firefox, Thunderbird and Chromium: also clean the Snap versions.
+  * New: old snap revisions, unused Flatpak runtimes, archived system logs.
+  * Drop the Empathy and Ubuntu Software Center cleaners.
+
+ -- Joshua <joshualfrazier@gmail.com>  Mon, 26 Oct 2026 02:07:54 +0000
