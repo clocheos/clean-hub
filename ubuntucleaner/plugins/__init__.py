@@ -1,0 +1,55 @@
+"""All the cleaning plugins, in the order they are shown."""
+
+import logging
+
+from ubuntucleaner.core.plugin import APPLICATION, PERSONAL, SYSTEM
+from ubuntucleaner.i18n import _
+from ubuntucleaner.plugins import apps, system
+
+log = logging.getLogger(__name__)
+
+CATEGORIES = (
+    (SYSTEM, _('System')),
+    (PERSONAL, _('Personal')),
+    (APPLICATION, _('Apps')),
+)
+
+PLUGIN_CLASSES = (
+    system.AptCachePlugin,
+    system.UnneededPackagesPlugin,
+    system.OldKernelsPlugin,
+    system.PackageConfigsPlugin,
+    system.SnapRevisionsPlugin,
+    system.FlatpakUnusedPlugin,
+    system.JournalLogsPlugin,
+    apps.ThumbnailCachePlugin,
+    apps.FirefoxCachePlugin,
+    apps.ChromeCachePlugin,
+    apps.ChromiumCachePlugin,
+    apps.EdgeCachePlugin,
+    apps.EdgeDevCachePlugin,
+    apps.OperaCachePlugin,
+    apps.ThunderbirdCachePlugin,
+    apps.GoogleEarthCachePlugin,
+)
+
+
+def get_plugins(available_only=True):
+    plugins = []
+    for cls in PLUGIN_CLASSES:
+        plugin = cls()
+        try:
+            if available_only and not plugin.is_available():
+                continue
+        except Exception:
+            log.exception('Checking %s failed', plugin.id)
+            continue
+        plugins.append(plugin)
+    return plugins
+
+
+def get_plugin(plugin_id):
+    for cls in PLUGIN_CLASSES:
+        if cls.id == plugin_id:
+            return cls()
+    raise KeyError(plugin_id)

@@ -1,0 +1,55 @@
+# Porting notes (1.1.4 → 2.0)
+
+## Done in step 1: the core
+
+**Structure.** The cleaning logic no longer depends on GTK. Plugins are plain
+Python classes with a blocking `scan()` and `clean()`, so the new GTK 4 window
+(or the command line) just runs them on a worker thread.
+
+| Path | What it is |
+| --- | --- |
+| `ubuntucleaner/core/` | Cruft objects, plugin base classes, size helpers, kernel and system queries |
+| `ubuntucleaner/plugins/` | The cleaning plugins, listed in `plugins/__init__.py` |
+| `ubuntucleaner/helper/` | The root helper (GDBus service, client, and the checked operations) |
+| `ubuntucleaner/cli.py` | Scan-only command line, for trying the plugins out |
+| `data/` | D-Bus service and policy, polkit action, icons, desktop file |
+| `tests/` | pytest suite, including the real helper on a private D-Bus with a fake polkit |
+
+**Gone:** dbus-python, aptdaemon (and its GTK 3 dialogs), python-defer, lxml,
+setup.py/stdeb, the Makefile, Travis and the 18.04 Dockerfile, and the GTK 3
+window and `.xml` UI files (replaced in step 2).
+
+**Root helper.** It's still D-Bus activated as root and checked by polkit
+(`com.ubuntu-cleaner.daemon.clean`), but it now uses GDBus, quits after five
+idle minutes, and checks every request again as root before acting:
+
+- APT cache: only `*.deb` files directly inside `/var/cache/apt/archives`, never symlinks.
+- Packages: only auto-removable packages or old kernels. It runs an `apt-get -s` simulation first and refuses if apt would also take anything else with it.
+- Package configs: only packages dpkg lists as removed with configs left (`rc`).
+- Snaps: only revisions `snap list --all` marks as disabled.
+- Journal: only archived files (`name@….journal`, `*.journal~`) inside `/var/log/journal/<machine-id>/`.
+
+Package removal used to go through aptdaemon. It now runs `apt-get purge`
+through the helper, so packages and their config files go in one go.
+
+## Plugin changes
+
+| Plugin | Change |
+| --- | --- |
+| Old Kernels | Recognises current Ubuntu kernel package names (modules, modules-extra, tools, hwe…). Never touches the running kernel or newer ones, and **keeps one older kernel as a fallback**. |
+| Unneeded Packages | Same idea, but leaves kernels to the Old Kernels plugin. |
+| Firefox, Thunderbird | Also clean the Snap copies (`~/snap/...`), which is how Ubuntu ships them now. Whole cache folder per profile. |
+| Chrome, Chromium, Edge | All profiles, not only `Default`. Chromium also covers the Snap. |
+| Opera | Points at the current `~/.cache/opera`. |
+| Google Earth | Only the cache folders. The old version offered all of `~/.googleearth`, which includes your saved places. |
+| Thumbnails | Unchanged apart from dropping the 12.04 path. |
+| **New:** Old Snap Revisions | Disabled revisions snapd keeps after updates. |
+| **New:** Unused Flatpak Runtimes | Uses libflatpak; flatpak asks for the password itself for system installs. |
+| **New:** Old System Logs | Archived journal files older than a week. |
+| Removed | Empathy, Ubuntu Software Center (both gone from Ubuntu), the old Opera path. |
+
+## Still to do
+
+- Step 2: GTK 4 + libadwaita window.
+- Step 3: Debian packaging, tested by installing the .deb on Ubuntu 24.04.
+- Step 4: README, AppStream metadata, credits.

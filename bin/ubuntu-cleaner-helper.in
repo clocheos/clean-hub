@@ -1,0 +1,8 @@
+#!/usr/bin/python3 -I
+import sys
+
+sys.path.insert(0, '@PYTHONDIR@')
+
+from ubuntucleaner.helper.service import main
+
+sys.exit(main())
