@@ -30,7 +30,7 @@ $ rm ubuntu-cleaner_1.0.4-1_all.deb
 ```
 ### Development ###
 This fork is being ported to GTK 4, libadwaita and a Meson build. The cleaning
-core, root helper and new window are in place; Debian packaging is next.
+core, root helper, new window and Debian packaging are in place.
 
 Dependencies on Ubuntu 24.04:
 ```
@@ -51,6 +51,12 @@ Build and run the tests:
 ```
 $ meson setup build --prefix=/usr
 $ meson test -C build
+```
+Build the .deb (needs `debhelper dh-python` plus the packages above, and
+`xvfb xauth desktop-file-utils` for the tests):
+```
+$ dpkg-buildpackage -us -uc -b
+$ sudo apt install ../ubuntu-cleaner_2.0.0_all.deb
 ```
 See [docs/PORTING.md](docs/PORTING.md) for what changed from 1.x.
 
