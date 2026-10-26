@@ -25,8 +25,19 @@
     </ul>
     <p>Cleaning system files asks for your password.</p>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/phlthydelphya/ubuntu-cleaner/main/data/screenshot.png</image>
+      <caption>Choosing what to clean</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/phlthydelphya/ubuntu-cleaner/main/docs/screenshots/dark.png</image>
+      <caption>Dark style</caption>
+    </screenshot>
+  </screenshots>
   <launchable type="desktop-id">com.ubuntu_cleaner.UbuntuCleaner.desktop</launchable>
-  <url type="homepage">https://github.com/gerardpuig/ubuntu-cleaner</url>
+  <url type="homepage">https://github.com/phlthydelphya/ubuntu-cleaner</url>
+  <url type="bugtracker">https://github.com/phlthydelphya/ubuntu-cleaner/issues</url>
   <provides>
     <binary>ubuntu-cleaner</binary>
   </provides>
