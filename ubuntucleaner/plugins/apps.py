@@ -1,6 +1,10 @@
 """Caches of desktop apps. All of these live in the user's home folder."""
 
-from ubuntucleaner.core.plugin import PERSONAL, CachePlugin
+import os
+
+from ubuntucleaner.core.cruft import CacheCruft, CleanResult
+from ubuntucleaner.core.files import get_size, remove_path
+from ubuntucleaner.core.plugin import PERSONAL, CachePlugin, Plugin
 from ubuntucleaner.i18n import _
 
 
@@ -89,3 +93,67 @@ class ThumbnailCachePlugin(CachePlugin):
     category = PERSONAL
     icon_name = 'image-x-generic-symbolic'
     roots = ('~/.cache/thumbnails',)
+
+
+class BraveCachePlugin(CachePlugin):
+    id = 'brave-cache'
+    title = _('Brave Cache')
+    icon_name = 'web-browser-symbolic'
+    app_name = 'Brave'
+    process_names = ('brave',)
+    roots = ('~/.cache/BraveSoftware/Brave-Browser',
+             '~/snap/brave/common/.cache/BraveSoftware/Brave-Browser')
+
+
+class VivaldiCachePlugin(CachePlugin):
+    id = 'vivaldi-cache'
+    title = _('Vivaldi Cache')
+    icon_name = 'web-browser-symbolic'
+    app_name = 'Vivaldi'
+    process_names = ('vivaldi-bin',)
+    roots = ('~/.cache/vivaldi',)
+
+
+class TrashPlugin(Plugin):
+    """Files in the Trash. Each item removes the file and its .trashinfo."""
+    id = 'trash'
+    title = _('Trash')
+    description = _('Files you moved to the Trash')
+    category = PERSONAL
+    icon_name = 'user-trash-symbolic'
+    trash_dir = '~/.local/share/Trash'
+
+    def _dirs(self):
+        root = os.path.expanduser(self.trash_dir)
+        return os.path.join(root, 'files'), os.path.join(root, 'info')
+
+    def is_available(self):
+        return os.path.isdir(self._dirs()[0])
+
+    def scan(self):
+        files_dir, _info = self._dirs()
+        items = []
+        for name in sorted(os.listdir(files_dir)):
+            path = os.path.join(files_dir, name)
+            items.append(CacheCruft(key=path, name=name, size=get_size(path),
+                                    icon_name='text-x-generic-symbolic'))
+        return items
+
+    def clean(self, items, helper=None):
+        files_dir, info_dir = self._dirs()
+        results = []
+        for item in items:
+            name = os.path.basename(item.key)
+            if os.path.dirname(os.path.abspath(item.key)) != files_dir or name in ('', '.', '..'):
+                results.append(CleanResult(item, False, 'Not in the Trash'))
+                continue
+            try:
+                if os.path.lexists(item.key):
+                    remove_path(item.key)
+                info = os.path.join(info_dir, name + '.trashinfo')
+                if os.path.lexists(info):
+                    os.remove(info)
+                results.append(CleanResult(item, True))
+            except OSError as e:
+                results.append(CleanResult(item, False, str(e)))
+        return results

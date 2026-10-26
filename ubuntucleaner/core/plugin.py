@@ -17,6 +17,7 @@ log = logging.getLogger(__name__)
 SYSTEM = 'system'
 PERSONAL = 'personal'
 APPLICATION = 'application'
+DEVELOPER = 'developer'
 
 
 class Plugin:

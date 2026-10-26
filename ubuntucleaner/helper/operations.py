@@ -3,7 +3,7 @@
 Every request is checked again here, as root, so a caller can only ever
 delete what the app itself would have offered: .deb files in the APT cache,
 auto-removable packages, old kernels, leftover package configs, disabled snap
-revisions and archived journal files.
+revisions, crash reports in /var/crash and archived journal files.
 """
 
 import logging
@@ -26,11 +26,13 @@ class InvalidRequest(Exception):
 
 class Operations:
     def __init__(self, runner=system.run, apt_archives=system.APT_ARCHIVES,
-                 journal_dir=system.JOURNAL_DIR, apt_state=system.get_apt_state,
+                 journal_dir=system.JOURNAL_DIR, crash_dir=system.CRASH_DIR,
+                 apt_state=system.get_apt_state,
                  running_kernel=kernels.get_running_version):
         self.run = runner
         self.apt_archives = apt_archives
         self.journal_dir = journal_dir
+        self.crash_dir = crash_dir
         self.apt_state = apt_state
         self.running_kernel = running_kernel
 
@@ -120,6 +122,26 @@ class Operations:
             else:
                 code, output = self.run(['snap', 'remove', name, '--revision=%s' % revision])
                 results.append((key, code == 0, output.strip() if code else ''))
+        return results
+
+    # Crash reports
+
+    def delete_crash_reports(self, file_names):
+        results = []
+        for name in file_names:
+            path = os.path.join(self.crash_dir, name)
+            if '/' in name or not system.CRASH_REPORT_RE.match(name):
+                results.append((name, False, 'Not a crash report'))
+            elif os.path.islink(path) or (os.path.exists(path) and not os.path.isfile(path)):
+                results.append((name, False, 'Not a regular file'))
+            else:
+                try:
+                    os.remove(path)
+                    results.append((name, True, ''))
+                except FileNotFoundError:
+                    results.append((name, True, ''))
+                except OSError as e:
+                    results.append((name, False, str(e)))
         return results
 
     # Journal

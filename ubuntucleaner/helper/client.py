@@ -69,5 +69,8 @@ class HelperClient:
     def remove_snap_revisions(self, revisions):
         return self._call('RemoveSnapRevisions', 'a(ss)', [tuple(r) for r in revisions])[0]
 
+    def delete_crash_reports(self, file_names):
+        return self._call('DeleteCrashReports', 'as', list(file_names))[0]
+
     def delete_journal_files(self, paths):
         return self._call('DeleteJournalFiles', 'as', list(paths))[0]

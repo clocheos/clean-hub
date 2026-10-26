@@ -256,3 +256,25 @@ class FlatpakUnusedPlugin(Plugin):
                                   [ref for _item, ref in entries])
             results.extend(_all_or_nothing([item for item, _ref in entries], code == 0, output))
         return results
+
+
+class CrashReportsPlugin(Plugin):
+    id = 'crash-reports'
+    title = _('Crash Reports')
+    description = _('Reports apport saved after apps crashed')
+    category = SYSTEM
+    icon_name = 'dialog-warning-symbolic'
+    needs_root = True
+
+    crash_dir = system.CRASH_DIR
+
+    def is_available(self):
+        return os.path.isdir(self.crash_dir)
+
+    def scan(self):
+        return [Cruft(key=os.path.basename(path), name=os.path.basename(path), size=size,
+                      icon_name='text-x-generic-symbolic')
+                for path, size in system.list_crash_reports(self.crash_dir)]
+
+    def clean(self, items, helper=None):
+        return _results_from_helper(items, helper.delete_crash_reports([i.key for i in items]))
