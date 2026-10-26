@@ -15,7 +15,7 @@ from gi.repository import Gio, GLib
 
 from ubuntucleaner import __version__
 from ubuntucleaner.helper import (BUS_NAME, ERROR_ACCESS_DENIED, ERROR_FAILED,
-                                  ERROR_INVALID_ARGS, INTERFACE,
+                                  ERROR_INVALID_ARGS,
                                   INTROSPECTION_XML, OBJECT_PATH,
                                   POLKIT_ACTION)
 from ubuntucleaner.helper.operations import InvalidRequest, Operations
