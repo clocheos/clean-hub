@@ -7,6 +7,8 @@ ubuntu-cleaner (2.0.0) noble; urgency=medium
   * Old kernels: recognise current package names and keep one fallback.
   * Firefox, Thunderbird and Chromium: also clean the Snap versions.
   * New: old snap revisions, unused Flatpak runtimes, archived system logs.
+  * New: Brave, Vivaldi, Trash, crash reports, pip, npm, Yarn and Docker.
+  * Disk space overview at the top of the window.
   * Drop the Empathy and Ubuntu Software Center cleaners.
 
  -- Joshua <joshualfrazier@gmail.com>  Mon, 26 Oct 2026 02:07:54 +0000
