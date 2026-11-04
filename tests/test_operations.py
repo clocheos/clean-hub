@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from ubuntucleaner.core import system
-from ubuntucleaner.helper.operations import InvalidRequest, Operations
+from systemcleaner.core import system
+from systemcleaner.helper.operations import InvalidRequest, Operations
 
 
 class FakeRunner:

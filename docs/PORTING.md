@@ -1,5 +1,9 @@
 # Porting notes (1.1.4 → 2.0)
 
+> System Cleaner was called Ubuntu Cleaner until 2.1.0. These notes describe
+> the 2.0 port and keep the names it used at the time (`ubuntu-cleaner`,
+> `ubuntucleaner`, `com.ubuntu_cleaner.*`).
+
 ## Done in step 1: the core
 
 **Structure.** The cleaning logic no longer depends on GTK. Plugins are plain

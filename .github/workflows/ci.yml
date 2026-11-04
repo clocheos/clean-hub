@@ -32,18 +32,18 @@ jobs:
           rm -rf build
           dpkg-buildpackage -us -uc -b
           mkdir -p dist
-          mv ../ubuntu-cleaner_*_all.deb dist/
+          mv ../system-cleaner_*_all.deb dist/
           lintian dist/*.deb || true
 
       - name: Check that it installs
         run: |
-          sudo apt-get install -y ./dist/ubuntu-cleaner_*_all.deb
-          ubuntu-cleaner --version
-          ubuntu-cleaner-cli list
+          sudo apt-get install -y ./dist/system-cleaner_*_all.deb
+          system-cleaner --version
+          system-cleaner-cli list
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ubuntu-cleaner-deb
+          name: system-cleaner-deb
           path: dist/*.deb
 
   release:
@@ -55,11 +55,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: ubuntu-cleaner-deb
+          name: system-cleaner-deb
           path: dist
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/*.deb \
-            --repo "$GITHUB_REPOSITORY" --title "Ubuntu Cleaner ${GITHUB_REF_NAME#v}" --generate-notes
+            --repo "$GITHUB_REPOSITORY" --title "System Cleaner ${GITHUB_REF_NAME#v}" --generate-notes

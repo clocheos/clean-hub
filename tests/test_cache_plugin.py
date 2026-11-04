@@ -2,9 +2,9 @@ import os
 
 import pytest
 
-from ubuntucleaner.core.cruft import CacheCruft
-from ubuntucleaner.core.plugin import CachePlugin
-from ubuntucleaner.plugins import apps
+from systemcleaner.core.cruft import CacheCruft
+from systemcleaner.core.plugin import CachePlugin
+from systemcleaner.plugins import apps
 
 
 @pytest.fixture

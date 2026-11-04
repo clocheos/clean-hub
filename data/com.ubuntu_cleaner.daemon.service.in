@@ -1,4 +1,0 @@
-[D-BUS Service]
-Name=com.ubuntu_cleaner.daemon
-Exec=@LIBEXECDIR@/ubuntu-cleaner-helper
-User=root
