@@ -12,9 +12,9 @@ import dbusmock
 import pytest
 from gi.repository import Gio, GLib
 
-from ubuntucleaner import __version__
-from ubuntucleaner.helper import BUS_NAME, POLKIT_ACTION
-from ubuntucleaner.helper.client import HelperClient, HelperError, NotAuthorized
+from systemcleaner import __version__
+from systemcleaner.helper import BUS_NAME, POLKIT_ACTION
+from systemcleaner.helper.client import HelperClient, HelperError, NotAuthorized
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -31,7 +31,7 @@ def deny_all(polkit):
 def system_bus():
     Bus.start_system_bus()
     polkit, polkit_obj = Bus.spawn_server_template('polkitd', {}, stdout=subprocess.DEVNULL)
-    helper = subprocess.Popen([sys.executable, '-m', 'ubuntucleaner.helper.service', '--idle-timeout', '0'],
+    helper = subprocess.Popen([sys.executable, '-m', 'systemcleaner.helper.service', '--idle-timeout', '0'],
                               cwd=ROOT, env=dict(os.environ, PYTHONPATH=ROOT))
     bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
     # The test bus goes away at the end; don't let GIO SIGTERM us for it.

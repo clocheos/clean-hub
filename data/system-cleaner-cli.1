@@ -1,0 +1,21 @@
+.TH SYSTEM-CLEANER-CLI 1 "November 2026" "system-cleaner 2.1.0" "User Commands"
+.SH NAME
+system-cleaner-cli \- show what System Cleaner would clean
+.SH SYNOPSIS
+.B system-cleaner-cli list
+[\fB\-\-all\fR]
+.br
+.B system-cleaner-cli scan
+[\fB\-v\fR] [\fIPLUGIN_ID\fR...]
+.SH DESCRIPTION
+A command line view of System Cleaner's scanners. It only scans and never
+deletes anything; cleaning is done from the app.
+.SH COMMANDS
+.TP
+.B list
+Show the cleaners that apply to this system. With \fB\-\-all\fR, show every cleaner.
+.TP
+.B scan
+Show how much each cleaner would free. With \fB\-v\fR, list every item.
+.SH SEE ALSO
+.BR system-cleaner (1)

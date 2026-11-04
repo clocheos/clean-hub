@@ -14,10 +14,10 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Adw, GLib  # noqa: E402
 
-from ubuntucleaner.core.cruft import CleanResult, Cruft  # noqa: E402
-from ubuntucleaner.core.plugin import APPLICATION, SYSTEM, Plugin  # noqa: E402
-from ubuntucleaner.helper.client import NotAuthorized  # noqa: E402
-from ubuntucleaner.ui.window import MainWindow  # noqa: E402
+from systemcleaner.core.cruft import CleanResult, Cruft  # noqa: E402
+from systemcleaner.core.plugin import APPLICATION, SYSTEM, Plugin  # noqa: E402
+from systemcleaner.helper.client import NotAuthorized  # noqa: E402
+from systemcleaner.ui.window import MainWindow  # noqa: E402
 
 Adw.init()
 

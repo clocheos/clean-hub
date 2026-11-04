@@ -1,5 +1,5 @@
-project('ubuntu-cleaner',
-  version: '2.0.0',
+project('system-cleaner',
+  version: '2.1.0',
   meson_version: '>= 1.0',
   license: 'GPL-3.0-only',
 )
@@ -13,7 +13,7 @@ conf = configuration_data()
 conf.set('PYTHONDIR', pythondir)
 conf.set('LIBEXECDIR', libexecdir)
 
-subdir('ubuntucleaner')
+subdir('systemcleaner')
 subdir('data')
 subdir('bin')
 

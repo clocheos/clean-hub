@@ -1,6 +1,6 @@
 configure_file(
-  input: 'ubuntu-cleaner-helper.in',
-  output: 'ubuntu-cleaner-helper',
+  input: 'system-cleaner-helper.in',
+  output: 'system-cleaner-helper',
   configuration: conf,
   install: true,
   install_dir: libexecdir,
@@ -8,8 +8,8 @@ configure_file(
 )
 
 configure_file(
-  input: 'ubuntu-cleaner-cli.in',
-  output: 'ubuntu-cleaner-cli',
+  input: 'system-cleaner-cli.in',
+  output: 'system-cleaner-cli',
   configuration: conf,
   install: true,
   install_dir: get_option('bindir'),
@@ -17,8 +17,8 @@ configure_file(
 )
 
 configure_file(
-  input: 'ubuntu-cleaner.in',
-  output: 'ubuntu-cleaner',
+  input: 'system-cleaner.in',
+  output: 'system-cleaner',
   configuration: conf,
   install: true,
   install_dir: get_option('bindir'),

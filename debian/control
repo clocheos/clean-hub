@@ -1,4 +1,4 @@
-Source: ubuntu-cleaner
+Source: system-cleaner
 Section: utils
 Priority: optional
 Maintainer: Joshua <joshualfrazier@gmail.com>
@@ -20,10 +20,10 @@ Build-Depends: debhelper-compat (= 13),
                xvfb <!nocheck>,
                xauth <!nocheck>,
 Standards-Version: 4.6.2
-Homepage: https://github.com/phlthydelphya/ubuntu-cleaner
+Homepage: https://github.com/phlthydelphya/system-cleaner
 Rules-Requires-Root: no
 
-Package: ubuntu-cleaner
+Package: system-cleaner
 Architecture: all
 Depends: ${misc:Depends},
          ${python3:Depends},
@@ -35,8 +35,10 @@ Depends: ${misc:Depends},
          polkitd | policykit-1,
          dbus,
 Recommends: gir1.2-flatpak-1.0,
+Conflicts: ubuntu-cleaner,
+Replaces: ubuntu-cleaner,
 Description: free up disk space and remove private data
- Ubuntu Cleaner is a GNOME app that finds and removes things your system
+ System Cleaner is a GNOME app that finds and removes things your system
  no longer needs:
   * browser and app caches (Firefox, Chrome, Chromium, Edge, Opera,
     Brave, Vivaldi, Thunderbird, Google Earth), the thumbnail cache

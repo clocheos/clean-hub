@@ -1,7 +1,7 @@
 from collections import namedtuple
 
-from ubuntucleaner.core.cruft import CacheCruft, Cruft
-from ubuntucleaner.core.space import disk_overview
+from systemcleaner.core.cruft import CacheCruft, Cruft
+from systemcleaner.core.space import disk_overview
 
 Usage = namedtuple('Usage', 'total used free')
 USAGE = {'/': Usage(100, 60, 40), '/home/me': Usage(500, 100, 400)}

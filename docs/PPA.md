@@ -15,7 +15,7 @@ so you upload a source package, not the .deb.
    ```
    Then add the fingerprint under "OpenPGP keys" on your Launchpad profile and
    confirm the email Launchpad sends you.
-3. On your Launchpad profile, choose "Create a new PPA" and name it `ubuntu-cleaner`.
+3. On your Launchpad profile, choose "Create a new PPA" and name it `system-cleaner`.
 4. Install the upload tools:
    ```
    $ sudo apt install devscripts dput
@@ -32,7 +32,7 @@ so you upload a source package, not the .deb.
 2. Build a signed source package and upload it:
    ```
    $ dpkg-buildpackage -S -sa
-   $ dput ppa:YOUR_LAUNCHPAD_NAME/ubuntu-cleaner ../ubuntu-cleaner_2.1.0_source.changes
+   $ dput ppa:YOUR_LAUNCHPAD_NAME/system-cleaner ../system-cleaner_2.1.0_source.changes
    ```
 3. Launchpad emails you when the build finishes, usually within an hour.
 
@@ -42,8 +42,8 @@ use the "Copy packages" page of the PPA rather than uploading again.
 ## How people install it
 
 ```
-$ sudo add-apt-repository ppa:YOUR_LAUNCHPAD_NAME/ubuntu-cleaner
-$ sudo apt install ubuntu-cleaner
+$ sudo add-apt-repository ppa:YOUR_LAUNCHPAD_NAME/system-cleaner
+$ sudo apt install system-cleaner
 ```
 
 Tag the same version on GitHub (`git tag v2.1.0 && git push --tags`) and the

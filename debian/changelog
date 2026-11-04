@@ -1,3 +1,18 @@
+system-cleaner (2.1.0) noble; urgency=medium
+
+  * Rename Ubuntu Cleaner to System Cleaner: package system-cleaner,
+    commands system-cleaner and system-cleaner-cli, Python package
+    systemcleaner, app ID io.github.phlthydelphya.SystemCleaner, helper
+    /usr/libexec/system-cleaner-helper on D-Bus as
+    io.github.phlthydelphya.SystemCleaner.Helper, polkit action
+    io.github.phlthydelphya.SystemCleaner.clean.
+  * Conflicts with and replaces ubuntu-cleaner, so installing it removes
+    the old package.
+  * Drop the maintscript that removed the 1.x D-Bus config file: that file
+    belongs to the ubuntu-cleaner package, not this one.
+
+ -- Joshua <joshualfrazier@gmail.com>  Tue, 03 Nov 2026 12:41:36 -0500
+
 ubuntu-cleaner (2.0.0) noble; urgency=medium
 
   * Port to GTK 4 and libadwaita, with a new window.

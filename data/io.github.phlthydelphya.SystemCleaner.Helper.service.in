@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=io.github.phlthydelphya.SystemCleaner.Helper
+Exec=@LIBEXECDIR@/system-cleaner-helper
+User=root
