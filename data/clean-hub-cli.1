@@ -1,0 +1,21 @@
+.TH CLEAN-HUB-CLI 1 "November 2026" "clean-hub 2.2.0" "User Commands"
+.SH NAME
+clean-hub-cli \- show what Clean Hub would clean
+.SH SYNOPSIS
+.B clean-hub-cli list
+[\fB\-\-all\fR]
+.br
+.B clean-hub-cli scan
+[\fB\-v\fR] [\fIPLUGIN_ID\fR...]
+.SH DESCRIPTION
+A command line view of Clean Hub's scanners. It only scans and never
+deletes anything; cleaning is done from the app.
+.SH COMMANDS
+.TP
+.B list
+Show the cleaners that apply to this system. With \fB\-\-all\fR, show every cleaner.
+.TP
+.B scan
+Show how much each cleaner would free. With \fB\-v\fR, list every item.
+.SH SEE ALSO
+.BR clean-hub (1)

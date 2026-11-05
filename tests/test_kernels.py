@@ -1,6 +1,6 @@
 from unittest import mock
 
-from systemcleaner.core import kernels
+from cleanhub.core import kernels
 
 INSTALLED = [
     'linux-image-6.8.0-40-generic', 'linux-modules-6.8.0-40-generic',

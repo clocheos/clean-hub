@@ -1,3 +1,16 @@
+clean-hub (2.2.0) noble; urgency=medium
+
+  * Rename System Cleaner to Clean Hub for the Dusk desktop: package
+    clean-hub, commands clean-hub and clean-hub-cli, Python
+    package cleanhub, app ID io.github.phlthydelphya.CleanHub, helper
+    /usr/libexec/clean-hub-helper on D-Bus as
+    io.github.phlthydelphya.CleanHub.Helper, polkit action
+    io.github.phlthydelphya.CleanHub.clean, gettext domain clean-hub.
+  * Conflicts with and replaces system-cleaner and ubuntu-cleaner, so
+    installing it removes the old package.
+
+ -- Joshua <joshualfrazier@gmail.com>  Thu, 05 Nov 2026 09:00:00 -0500
+
 system-cleaner (2.1.0) noble; urgency=medium
 
   * Rename Ubuntu Cleaner to System Cleaner: package system-cleaner,

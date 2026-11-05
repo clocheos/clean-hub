@@ -15,7 +15,7 @@ so you upload a source package, not the .deb.
    ```
    Then add the fingerprint under "OpenPGP keys" on your Launchpad profile and
    confirm the email Launchpad sends you.
-3. On your Launchpad profile, choose "Create a new PPA" and name it `system-cleaner`.
+3. On your Launchpad profile, choose "Create a new PPA" and name it `clean-hub`.
 4. Install the upload tools:
    ```
    $ sudo apt install devscripts dput
@@ -26,13 +26,13 @@ so you upload a source package, not the .deb.
 
 1. Add a changelog entry (this also bumps the version):
    ```
-   $ dch -v 2.1.0 "Describe the changes"
+   $ dch -v 2.2.0 "Describe the changes"
    $ dch -r -D noble ""
    ```
 2. Build a signed source package and upload it:
    ```
    $ dpkg-buildpackage -S -sa
-   $ dput ppa:YOUR_LAUNCHPAD_NAME/system-cleaner ../system-cleaner_2.1.0_source.changes
+   $ dput ppa:YOUR_LAUNCHPAD_NAME/clean-hub ../clean-hub_2.2.0_source.changes
    ```
 3. Launchpad emails you when the build finishes, usually within an hour.
 
@@ -42,9 +42,9 @@ use the "Copy packages" page of the PPA rather than uploading again.
 ## How people install it
 
 ```
-$ sudo add-apt-repository ppa:YOUR_LAUNCHPAD_NAME/system-cleaner
-$ sudo apt install system-cleaner
+$ sudo add-apt-repository ppa:YOUR_LAUNCHPAD_NAME/clean-hub
+$ sudo apt install clean-hub
 ```
 
-Tag the same version on GitHub (`git tag v2.1.0 && git push --tags`) and the
+Tag the same version on GitHub (`git tag v2.2.0 && git push --tags`) and the
 CI workflow attaches the .deb to a GitHub release as well.

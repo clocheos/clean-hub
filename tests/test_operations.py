@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from systemcleaner.core import system
-from systemcleaner.helper.operations import InvalidRequest, Operations
+from cleanhub.core import system
+from cleanhub.helper.operations import InvalidRequest, Operations
 
 
 class FakeRunner:

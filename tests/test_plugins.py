@@ -1,8 +1,8 @@
 from unittest import mock
 
-from systemcleaner.core.cruft import Cruft
-from systemcleaner.core.plugin import Plugin
-from systemcleaner.plugins import PLUGIN_CLASSES, get_plugin, get_plugins, system
+from cleanhub.core.cruft import Cruft
+from cleanhub.core.plugin import Plugin
+from cleanhub.plugins import PLUGIN_CLASSES, get_plugin, get_plugins, system
 
 
 def test_plugin_ids_are_unique_and_complete():
@@ -50,7 +50,7 @@ def test_snap_scan(tmp_path):
     (tmp_path / 'firefox_4848.snap').write_bytes(b'x' * 7)
     plugin = system.SnapRevisionsPlugin()
     plugin.snaps_dir = str(tmp_path)
-    with mock.patch('systemcleaner.core.system.get_disabled_snap_revisions',
+    with mock.patch('cleanhub.core.system.get_disabled_snap_revisions',
                     return_value=[('firefox', '4848', '130')]):
         [item] = plugin.scan()
     assert (item.snap, item.revision, item.size) == ('firefox', '4848', 7)

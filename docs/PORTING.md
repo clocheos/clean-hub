@@ -1,6 +1,7 @@
 # Porting notes (1.1.4 → 2.0)
 
-> System Cleaner was called Ubuntu Cleaner until 2.1.0. These notes describe
+> Clean Hub was called Ubuntu Cleaner until 2.1.0 and System Cleaner
+> until 2.2.0. These notes describe
 > the 2.0 port and keep the names it used at the time (`ubuntu-cleaner`,
 > `ubuntucleaner`, `com.ubuntu_cleaner.*`).
 

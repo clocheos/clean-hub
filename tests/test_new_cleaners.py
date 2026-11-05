@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from systemcleaner.helper.operations import Operations
-from systemcleaner.plugins import apps, developer, system
+from cleanhub.helper.operations import Operations
+from cleanhub.plugins import apps, developer, system
 
 
 @pytest.fixture
@@ -33,7 +33,7 @@ def test_trash_refuses_outside_paths(home):
     (home / '.local/share/Trash/files').mkdir(parents=True)
     keep = home / 'keep.txt'
     keep.write_text('x')
-    from systemcleaner.core.cruft import CacheCruft
+    from cleanhub.core.cruft import CacheCruft
     [result] = apps.TrashPlugin().clean([CacheCruft(key=str(keep), name='keep.txt')])
     assert not result.ok and keep.exists()
 
