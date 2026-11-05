@@ -24,6 +24,8 @@ foreach size : ['32x32', '48x48', '64x64', '128x128']
   install_data('icons' / size / 'apps' / 'io.github.phlthydelphya.CleanHub.png',
     install_dir: datadir / 'icons' / 'hicolor' / size / 'apps')
 endforeach
+install_data('icons' / 'scalable' / 'apps' / 'io.github.phlthydelphya.CleanHub.svg',
+  install_dir: datadir / 'icons' / 'hicolor' / 'scalable' / 'apps')
 
 metainfo_file = files('io.github.phlthydelphya.CleanHub.metainfo.xml')
 install_data(metainfo_file, install_dir: datadir / 'metainfo')
