@@ -1,8 +1,8 @@
-# System Cleaner #
+# Clean Hub #
 
 ![screenshot](data/screenshot.png)
 
-System Cleaner makes it easy to free up disk space and remove private data
+Clean Hub makes it easy to free up disk space and remove private data
 from your Ubuntu system. It shows you what it found and how much space it
 takes, and only removes what you tick.
 
@@ -24,23 +24,23 @@ Version 2 is a port to GTK 4 and libadwaita for current GNOME and Ubuntu
 24.04 or newer. See [docs/PORTING.md](docs/PORTING.md) for what changed.
 
 ### Credits ###
-System Cleaner is a fork of **Ubuntu Cleaner** by **Gerard Puig**
+Clean Hub is a fork of **Ubuntu Cleaner** by **Gerard Puig**
 ([gerardpuig/ubuntu-cleaner](https://github.com/gerardpuig/ubuntu-cleaner)),
 which was based on Ubuntu Tweak by Tualatrix Chou. It was called Ubuntu
-Cleaner until version 2.1.0. This fork keeps the original's GPL-3 license;
+Cleaner until version 2.1.0 and System Cleaner until 2.2.0. This fork keeps the original's GPL-3 license;
 see [LICENSE](LICENSE).
 
 ### Installation ###
-Download `system-cleaner_2.1.0_all.deb` from the
+Download `clean-hub_2.2.0_all.deb` from the
 [Releases page](https://github.com/phlthydelphya/system-cleaner/releases) and install it with apt, which also
 pulls in the dependencies:
 ```
-$ sudo apt install ./system-cleaner_2.1.0_all.deb
+$ sudo apt install ./clean-hub_2.2.0_all.deb
 ```
 
 ### How it works ###
 Your own caches are deleted directly by the app. Everything system-wide goes
-through a small helper (`/usr/libexec/system-cleaner-helper`) that D-Bus starts
+through a small helper (`/usr/libexec/clean-hub-helper`) that D-Bus starts
 as root when needed. It asks for your password with polkit, then checks each
 request again before acting. For example, it will only remove packages that
 are unneeded or old kernels, and it refuses if apt would take anything else
@@ -55,12 +55,12 @@ $ sudo apt install meson python3-gi python3-gi-cairo python3-apt gir1.2-gtk-4.0 
 Run the app straight from the source tree (cleaning system files needs the
 installed helper, so only your own caches can be cleaned this way):
 ```
-$ ./system-cleaner
+$ ./clean-hub
 ```
 Or just see what would be cleaned:
 ```
-$ python3 -m systemcleaner.cli list
-$ python3 -m systemcleaner.cli scan -v
+$ python3 -m cleanhub.cli list
+$ python3 -m cleanhub.cli scan -v
 ```
 Build and run the tests (the window tests run when `xvfb-run` is installed):
 ```

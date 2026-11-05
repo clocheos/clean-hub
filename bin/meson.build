@@ -1,6 +1,6 @@
 configure_file(
-  input: 'system-cleaner-helper.in',
-  output: 'system-cleaner-helper',
+  input: 'clean-hub-helper.in',
+  output: 'clean-hub-helper',
   configuration: conf,
   install: true,
   install_dir: libexecdir,
@@ -8,8 +8,8 @@ configure_file(
 )
 
 configure_file(
-  input: 'system-cleaner-cli.in',
-  output: 'system-cleaner-cli',
+  input: 'clean-hub-cli.in',
+  output: 'clean-hub-cli',
   configuration: conf,
   install: true,
   install_dir: get_option('bindir'),
@@ -17,8 +17,8 @@ configure_file(
 )
 
 configure_file(
-  input: 'system-cleaner.in',
-  output: 'system-cleaner',
+  input: 'clean-hub.in',
+  output: 'clean-hub',
   configuration: conf,
   install: true,
   install_dir: get_option('bindir'),

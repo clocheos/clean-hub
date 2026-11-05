@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Clean Hub
+Comment=Free up disk space and remove private data
+Exec=clean-hub
+Icon=io.github.phlthydelphya.CleanHub
+Terminal=false
+Type=Application
+Categories=GTK;GNOME;System;
+Keywords=clean;cleaner;cache;disk;space;kernel;junk;apt;
+StartupNotify=true

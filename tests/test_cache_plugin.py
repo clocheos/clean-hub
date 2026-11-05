@@ -2,9 +2,9 @@ import os
 
 import pytest
 
-from systemcleaner.core.cruft import CacheCruft
-from systemcleaner.core.plugin import CachePlugin
-from systemcleaner.plugins import apps
+from cleanhub.core.cruft import CacheCruft
+from cleanhub.core.plugin import CachePlugin
+from cleanhub.plugins import apps
 
 
 @pytest.fixture

@@ -1,4 +1,4 @@
-Source: system-cleaner
+Source: clean-hub
 Section: utils
 Priority: optional
 Maintainer: Joshua <joshualfrazier@gmail.com>
@@ -23,7 +23,7 @@ Standards-Version: 4.6.2
 Homepage: https://github.com/phlthydelphya/system-cleaner
 Rules-Requires-Root: no
 
-Package: system-cleaner
+Package: clean-hub
 Architecture: all
 Depends: ${misc:Depends},
          ${python3:Depends},
@@ -35,10 +35,10 @@ Depends: ${misc:Depends},
          polkitd | policykit-1,
          dbus,
 Recommends: gir1.2-flatpak-1.0,
-Conflicts: ubuntu-cleaner,
-Replaces: ubuntu-cleaner,
+Conflicts: ubuntu-cleaner, system-cleaner,
+Replaces: ubuntu-cleaner, system-cleaner,
 Description: free up disk space and remove private data
- System Cleaner is a GNOME app that finds and removes things your system
+ Clean Hub is a GNOME app that finds and removes things your system
  no longer needs:
   * browser and app caches (Firefox, Chrome, Chromium, Edge, Opera,
     Brave, Vivaldi, Thunderbird, Google Earth), the thumbnail cache
