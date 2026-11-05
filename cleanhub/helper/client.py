@@ -19,19 +19,25 @@ class NotAuthorized(HelperError):
 
 
 class HelperClient:
-    def __init__(self, bus_type=None):
+    def __init__(self, bus_type=None, connection=None):
         self.bus_type = bus_type if bus_type is not None else Gio.BusType.SYSTEM
+        # A bus connection to use instead of GIO's shared one for bus_type
+        # (tests: GIO keeps the first system bus it opened for the process).
+        self.connection = connection
         self._proxy = None
 
     @property
     def proxy(self):
         if self._proxy is None:
             try:
-                self._proxy = Gio.DBusProxy.new_for_bus_sync(
-                    self.bus_type,
-                    Gio.DBusProxyFlags.DO_NOT_LOAD_PROPERTIES |
-                    Gio.DBusProxyFlags.DO_NOT_CONNECT_SIGNALS,
-                    None, BUS_NAME, OBJECT_PATH, INTERFACE, None)
+                flags = (Gio.DBusProxyFlags.DO_NOT_LOAD_PROPERTIES |
+                         Gio.DBusProxyFlags.DO_NOT_CONNECT_SIGNALS)
+                if self.connection is not None:
+                    self._proxy = Gio.DBusProxy.new_sync(
+                        self.connection, flags, None, BUS_NAME, OBJECT_PATH, INTERFACE, None)
+                else:
+                    self._proxy = Gio.DBusProxy.new_for_bus_sync(
+                        self.bus_type, flags, None, BUS_NAME, OBJECT_PATH, INTERFACE, None)
             except GLib.Error as e:
                 raise HelperError(e.message) from e
         return self._proxy

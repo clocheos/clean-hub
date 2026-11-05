@@ -33,7 +33,14 @@ def system_bus():
     polkit, polkit_obj = Bus.spawn_server_template('polkitd', {}, stdout=subprocess.DEVNULL)
     helper = subprocess.Popen([sys.executable, '-m', 'cleanhub.helper.service', '--idle-timeout', '0'],
                               cwd=ROOT, env=dict(os.environ, PYTHONPATH=ROOT))
-    bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+    # The private bus by its address: Gio.bus_get_sync() would return the
+    # real system bus if anything earlier in the run (the window tests) had
+    # opened it, since GIO keeps one per process.
+    bus = Gio.DBusConnection.new_for_address_sync(
+        os.environ['DBUS_SYSTEM_BUS_ADDRESS'],
+        Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
+        Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION,
+        None, None)
     # The test bus goes away at the end; don't let GIO SIGTERM us for it.
     bus.set_exit_on_close(False)
     for _ in range(100):
@@ -46,8 +53,9 @@ def system_bus():
     else:
         pytest.fail('helper did not start')
 
-    yield polkit_obj
+    yield polkit_obj, bus
 
+    bus.close_sync(None)
     helper.terminate()
     helper.wait()
     polkit.terminate()
@@ -56,24 +64,24 @@ def system_bus():
 
 
 def test_version_needs_no_auth(system_bus):
-    deny_all(system_bus)
-    assert HelperClient().get_version() == __version__
+    deny_all(system_bus[0])
+    assert HelperClient(connection=system_bus[1]).get_version() == __version__
 
 
 def test_denied_without_polkit_permission(system_bus):
-    deny_all(system_bus)
+    deny_all(system_bus[0])
     with pytest.raises(NotAuthorized):
-        HelperClient().delete_apt_cache_files(['nothing-here_1.0_all.deb'])
+        HelperClient(connection=system_bus[1]).delete_apt_cache_files(['nothing-here_1.0_all.deb'])
 
 
 def test_allowed_with_polkit_permission(system_bus):
-    system_bus.SetAllowed([POLKIT_ACTION])
-    results = HelperClient().delete_apt_cache_files(['nothing-here_1.0_all.deb', '../etc/passwd'])
+    system_bus[0].SetAllowed([POLKIT_ACTION])
+    results = HelperClient(connection=system_bus[1]).delete_apt_cache_files(['nothing-here_1.0_all.deb', '../etc/passwd'])
     assert results == [('nothing-here_1.0_all.deb', True, ''),
                        ('../etc/passwd', False, 'Not a package file in the APT cache')]
 
 
 def test_invalid_request_is_reported(system_bus):
-    system_bus.SetAllowed([POLKIT_ACTION])
+    system_bus[0].SetAllowed([POLKIT_ACTION])
     with pytest.raises(HelperError, match='Invalid package names'):
-        HelperClient().remove_packages(['--force-yes'])
+        HelperClient(connection=system_bus[1]).remove_packages(['--force-yes'])
