@@ -2,6 +2,7 @@
 
 import os
 import time
+from types import SimpleNamespace
 
 import pytest
 
@@ -18,6 +19,9 @@ from cleanhub.core.cruft import CleanResult, Cruft  # noqa: E402
 from cleanhub.core.plugin import APPLICATION, SYSTEM, Plugin  # noqa: E402
 from cleanhub.helper.client import NotAuthorized  # noqa: E402
 from cleanhub.ui.window import MainWindow  # noqa: E402
+from cleanhub.ui.finder import FinderWindow  # noqa: E402
+from cleanhub.core.finder import FileEntry  # noqa: E402
+import cleanhub.ui.window as window_module  # noqa: E402
 
 Adw.init()
 
@@ -75,7 +79,12 @@ def plugins():
 
 
 @pytest.fixture
-def win(plugins):
+def isolated_history(tmp_path, monkeypatch):
+    monkeypatch.setenv('XDG_STATE_HOME', str(tmp_path))
+
+
+@pytest.fixture
+def win(plugins, isolated_history):
     FakeHelper.authorized = True
     window = MainWindow(None, plugins=plugins, helper_factory=FakeHelper)
     window.scan()
@@ -93,6 +102,24 @@ def test_scan_fills_rows(win):
     assert row(win, 'broken').has_css_class('error')
     assert not row(win, 'empty').get_enable_expansion()
     assert '350' in win.window_title.get_subtitle()
+
+
+def test_excluded_cleaner_is_not_scanned_and_can_be_restored(plugins, isolated_history):
+    window_module.settings.save_excluded({'sys'})
+    plugins[0].fail_scan = True
+    window = MainWindow(None, plugins=plugins, helper_factory=FakeHelper)
+    window.scan()
+    wait_idle(window)
+    assert row(window, 'sys').get_subtitle() == 'Excluded from scanning'
+    assert not row(window, 'sys').items
+    assert not row(window, 'sys').has_css_class('error')
+    plugins[0].fail_scan = False
+    window.excluded.clear()
+    window.scan()
+    wait_idle(window)
+    assert len(row(window, 'sys').items) == 2
+    assert not row(window, 'sys').selected_items
+    window.destroy()
 
 
 def test_selecting_a_plugin_selects_its_items(win):
@@ -125,6 +152,112 @@ def test_cancelled_password_skips_root_plugins(win, plugins):
     assert plugins[0].cleaned == []
     assert [i.key for i in plugins[1].cleaned] == ['c']
     assert len(row(win, 'sys').items) == 2
+
+
+def test_worker_reports_cleaned_failed_and_skipped(win, plugins, monkeypatch):
+    class FailingPlugin(FakePlugin):
+        def clean(self, items, helper=None):
+            return [CleanResult(items[0], False, 'permission denied')]
+
+    failed = FailingPlugin('failed', APPLICATION, [Cruft('d', 'd', 10)])
+    failed_row = type('Row', (), {'plugin': failed})()
+    captured = []
+    monkeypatch.setattr(window_module, 'idle', lambda func, *args: captured.append(args))
+    FakeHelper.authorized = False
+    win._clean_worker([(row(win, 'sys'), row(win, 'sys').items),
+                       (row(win, 'app'), row(win, 'app').items),
+                       (failed_row, failed.scan())])
+    _rows, estimated, successes, failures, skipped, _changes, history_error = captured[0]
+    assert estimated == 50
+    assert successes == ['app: c']
+    assert failures == ['failed: d — permission denied']
+    assert skipped == ['sys: a', 'sys: b']
+    assert not history_error
+    saved = window_module.history.load_history()[0]
+    assert saved['cleaners']['sys']['skipped'] == 2
+    assert saved['cleaners']['failed']['failed'] == 1
+    assert 'permission denied' not in str(saved)
+
+
+def test_preview_lists_selection_and_cancel_does_not_clean(win, plugins, monkeypatch):
+    dialogs = []
+
+    class FakeDialog:
+        def __init__(self, **kwargs):
+            self.body = kwargs['body']
+            dialogs.append(self)
+
+        def set_extra_child(self, child):
+            self.child = child
+
+        def add_response(self, *args):
+            pass
+
+        def set_response_appearance(self, *args):
+            pass
+
+        def set_default_response(self, *args):
+            pass
+
+        def set_close_response(self, *args):
+            pass
+
+        def connect(self, _signal, callback):
+            self.callback = callback
+
+        def present(self, _window):
+            pass
+
+    monkeypatch.setattr(window_module, 'Adw', SimpleNamespace(
+        AlertDialog=FakeDialog, ResponseAppearance=Adw.ResponseAppearance))
+    row(win, 'sys').item_rows[1].check.set_active(True)
+    win.confirm_clean()
+    dialog = dialogs[0]
+    box = dialog.child.get_child().get_child()
+    assert box.get_first_child().get_label() == 'sys'
+    assert 'b' in box.get_last_child().get_label()
+    assert 'password' in dialog.body
+    dialog.callback(dialog, 'cancel')
+    assert plugins[0].cleaned == []
+
+
+def test_history_dialog_shows_saved_cleaner_summary(win, monkeypatch):
+    window_module.history.save_history(50, {
+        'app': {'cleaned': 1, 'failed': 0, 'skipped': 0}})
+    dialogs = []
+
+    class FakeDialog:
+        def __init__(self, **kwargs):
+            dialogs.append(self)
+
+        def set_extra_child(self, child):
+            self.child = child
+
+        def add_response(self, *args):
+            pass
+
+        def present(self, _window):
+            pass
+
+    monkeypatch.setattr(window_module, 'Adw', SimpleNamespace(AlertDialog=FakeDialog))
+    win.show_history()
+    box = dialogs[0].child.get_child().get_child()
+    assert 'app: 1 cleaned, 0 failed, 0 skipped' == box.get_last_child().get_label()
+
+
+def test_file_finder_displays_large_and_duplicate_results(win):
+    finder = FinderWindow(win)
+    first = FileEntry('/tmp/a.txt', 10, ())
+    second = FileEntry('/tmp/b.txt', 10, ())
+    finder._finished([first], 0, False, '')
+    assert '1 files' in finder.status.get_label()
+    assert finder.results.get_first_child().get_title() == 'a.txt'
+    finder.results.remove(finder.results.get_first_child())
+    finder._finished([[first, second]], 1, True, '')
+    assert '1 duplicate groups' in finder.status.get_label()
+    assert '1 files or folders' in finder.status.get_label()
+    assert finder.results.get_first_child().get_next_sibling().get_title() == 'a.txt'
+    finder.close()
 
 
 def test_everything_clean_shows_status_page(plugins):

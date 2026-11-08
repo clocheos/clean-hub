@@ -4,7 +4,8 @@ python.install_sources(
 )
 python.install_sources(
   'core/__init__.py', 'core/cruft.py', 'core/files.py', 'core/kernels.py',
-  'core/plugin.py', 'core/space.py', 'core/system.py',
+  'core/plugin.py', 'core/space.py', 'core/system.py', 'core/history.py', 'core/settings.py',
+  'core/finder.py',
   subdir: 'cleanhub/core',
 )
 python.install_sources(
@@ -16,6 +17,6 @@ python.install_sources(
   subdir: 'cleanhub/plugins',
 )
 python.install_sources(
-  'ui/__init__.py', 'ui/rows.py', 'ui/space.py', 'ui/window.py',
+  'ui/__init__.py', 'ui/rows.py', 'ui/space.py', 'ui/window.py', 'ui/finder.py',
   subdir: 'cleanhub/ui',
 )

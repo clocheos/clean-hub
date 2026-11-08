@@ -77,6 +77,14 @@ class PluginRow(Adw.ExpanderRow):
         self.set_enable_expansion(False)
         self._set_busy(True, _('Scanning…'))
 
+    def set_excluded(self):
+        self._clear_items()
+        self.remove_css_class('error')
+        self.size_label.set_label('')
+        self.check.set_sensitive(False)
+        self.set_enable_expansion(False)
+        self._set_busy(False, _('Excluded from scanning'))
+
     def set_cleaning(self):
         self.check.set_sensitive(False)
         for row in self.item_rows:
