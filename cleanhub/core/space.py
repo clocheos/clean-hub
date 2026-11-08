@@ -55,3 +55,22 @@ def disk_overview(items, home=None, usage=shutil.disk_usage, device=_device):
     for disk in disks.values():
         disk.cleanable = min(disk.cleanable, disk.used)
     return list(disks.values())
+
+
+def free_space_snapshot(home=None, usage=shutil.disk_usage, stat=os.stat):
+    """Observe root and home, deduplicated by device; never scan other mounts."""
+    home = home or os.path.expanduser('~')
+    result = {}
+    for path in (os.sep, home):
+        try:
+            dev = stat(path).st_dev
+            if dev not in result:
+                result[dev] = (path, usage(path).free)
+        except OSError:
+            continue
+    return result
+
+
+def free_space_changes(before, after):
+    return [(path, after[dev][1] - free) for dev, (path, free) in before.items()
+            if dev in after and after[dev][0] == path]
