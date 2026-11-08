@@ -61,10 +61,10 @@ class Application(Adw.Application):
             comments=_('Free up disk space and remove private data from your Ubuntu system.'),
             website=WEBSITE,
             issue_url=WEBSITE + '/issues',
-            developer_name='Gerard Puig',
-            developers=['Gerard Puig https://github.com/gerardpuig',
-                        _('Ubuntu Cleaner, System Cleaner and Clean Hub contributors')],
-            copyright='© Gerard Puig and contributors',
+            developer_name='phlthydelphya',
+            developers=['phlthydelphya https://github.com/phlthydelphya',
+                        _('Clean Hub contributors')],
+            copyright='© 2026 phlthydelphya',
             license_type=Gtk.License.GPL_3_0_ONLY,
         )
         about.add_credit_section(_('Based on'), [

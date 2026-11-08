@@ -24,7 +24,8 @@ Version 2 is a port to GTK 4 and libadwaita for current GNOME and Ubuntu
 24.04 or newer. See [docs/PORTING.md](docs/PORTING.md) for what changed.
 
 ### Credits ###
-Clean Hub is a fork of **Ubuntu Cleaner** by **Gerard Puig**
+Clean Hub is developed by **phlthydelphya** and contributors. It is a fork of
+**Ubuntu Cleaner** by **Gerard Puig**
 ([gerardpuig/ubuntu-cleaner](https://github.com/gerardpuig/ubuntu-cleaner)),
 which was based on Ubuntu Tweak by Tualatrix Chou. It was called Ubuntu
 Cleaner until version 2.1.0 and System Cleaner until 2.2.0. This fork keeps the original's GPL-3 license;
