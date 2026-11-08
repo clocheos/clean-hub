@@ -1,9 +1,12 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: clean-hub
-Source: https://github.com/gerardpuig/ubuntu-cleaner
+Source: https://github.com/phlthydelphya/system-cleaner
+Comment: Clean Hub is developed by phlthydelphya. It is a fork of Ubuntu
+ Cleaner (https://github.com/gerardpuig/ubuntu-cleaner).
 
 Files: *
-Copyright: Gerard Puig and Ubuntu Cleaner contributors
+Copyright: 2026 phlthydelphya and Clean Hub contributors
+           Gerard Puig and Ubuntu Cleaner contributors (the original Ubuntu Cleaner)
            Tualatrix Chou (Ubuntu Tweak, which Ubuntu Cleaner is based on)
 License: GPL-3
 

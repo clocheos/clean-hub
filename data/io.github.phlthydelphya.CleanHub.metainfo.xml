@@ -9,8 +9,8 @@
     <id>com.ubuntu_cleaner.UbuntuCleaner</id>
     <id>io.github.phlthydelphya.SystemCleaner</id>
   </replaces>
-  <developer id="io.github.gerardpuig">
-    <name>Gerard Puig and contributors</name>
+  <developer id="io.github.phlthydelphya">
+    <name>phlthydelphya</name>
   </developer>
   <description>
     <p>
