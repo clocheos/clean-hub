@@ -57,7 +57,7 @@
   <releases>
     <release version="2.2.0" date="2026-11-05">
       <description>
-        <p>System Cleaner is now Clean Hub, part of the Dusk desktop. It has
+        <p>System Cleaner is now Clean Hub, part of the ClocheOS desktop. It has
         a new app ID, new command names and a new name for its helper; it
         replaces the system-cleaner package when installed.</p>
       </description>

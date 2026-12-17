@@ -1,6 +1,6 @@
 clean-hub (2.2.0) noble; urgency=medium
 
-  * Rename System Cleaner to Clean Hub for the Dusk desktop: package
+  * Rename System Cleaner to Clean Hub for the ClocheOS desktop: package
     clean-hub, commands clean-hub and clean-hub-cli, Python
     package cleanhub, app ID io.github.phlthydelphya.CleanHub, helper
     /usr/libexec/clean-hub-helper on D-Bus as
