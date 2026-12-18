@@ -92,14 +92,17 @@ def test_scan_fills_rows(win):
     assert len(row(win, 'sys').items) == 2
     assert row(win, 'broken').has_css_class('error')
     assert not row(win, 'empty').get_enable_expansion()
-    assert '350' in win.window_title.get_subtitle()
+    assert row(win, 'sys').get_enable_expansion()
+    details = {g.id: g.nav_row.get_detail() for g in win.groups}
+    assert details == {'system': '300 bytes', 'apps': '50 bytes'}
 
 
 def test_selecting_a_plugin_selects_its_items(win):
     row(win, 'sys').check.set_active(True)
     assert [i.key for i in row(win, 'sys').selected_items] == ['a', 'b']
     assert win.clean_button.get_sensitive()
-    assert win.selection_label.get_label().startswith('2 items selected')
+    assert win.selection_label.get_label().startswith('2 ticked')
+    assert win.clean_button.get_label() == 'Clean 300 bytes'
 
     row(win, 'sys').item_rows[0].check.set_active(False)
     assert row(win, 'sys').check.get_inconsistent()
@@ -127,10 +130,24 @@ def test_cancelled_password_skips_root_plugins(win, plugins):
     assert len(row(win, 'sys').items) == 2
 
 
+def test_groups_and_search(win):
+    assert win.page_title.get_label() == 'Apps'
+    assert win.section_label.get_label() == 'APPS · 1 FOUND'
+    win.shell.select_id('system')
+    assert win.group.id == 'system'
+    assert win.section_label.get_label() == 'SYSTEM · 1 FOUND'
+    win.shell.select_id('apps')
+    # Only rows that found something, or failed, are listed.
+    visible = [r.plugin.id for r in win.group.rows if win._row_visible(r)]
+    assert visible == ['app', 'broken']
+    win.search.get_entry().set_text('brok')
+    assert [r.plugin.id for r in win.group.rows if win._row_visible(r)] == ['broken']
+
+
 def test_everything_clean_shows_status_page(plugins):
     window = MainWindow(None, plugins=[plugins[3]], helper_factory=FakeHelper)
     window.scan()
     wait_idle(window)
     assert window.stack.get_visible_child_name() == 'empty'
-    assert not window.action_bar.get_revealed()
+    assert not window.action_bar.get_reveal_child()
     window.destroy()

@@ -7,8 +7,9 @@ import gi
 
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
+gi.require_version('Cloche', '1')
 
-from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Cloche, Gio, GLib, Gtk  # noqa: E402
 
 from ubuntucleaner import __version__  # noqa: E402
 from ubuntucleaner.i18n import _  # noqa: E402
@@ -19,10 +20,10 @@ WEBSITE = 'https://github.com/phlthydelphya/ubuntu-cleaner'
 log = logging.getLogger('ubuntu-cleaner')
 
 
-class Application(Adw.Application):
+class Application(Cloche.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.DEFAULT_FLAGS)
-        GLib.set_application_name(_('Ubuntu Cleaner'))
+        GLib.set_application_name(_('Clean Hub'))
         self.add_main_option('debug', ord('d'), GLib.OptionFlags.NONE, GLib.OptionArg.NONE,
                              _('Show debugging messages'), None)
         self.add_main_option('version', 0, GLib.OptionFlags.NONE, GLib.OptionArg.NONE,
@@ -55,7 +56,7 @@ class Application(Adw.Application):
 
     def on_about(self, *args):
         about = Adw.AboutDialog(
-            application_name=_('Ubuntu Cleaner'),
+            application_name=_('Clean Hub'),
             application_icon=APP_ID,
             version=__version__,
             comments=_('Free up disk space and remove private data from your Ubuntu system.'),
